@@ -1,0 +1,35 @@
+name: Generate ASCII Artwork
+
+on: push
+
+jobs:
+    ascii_job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout repo
+          uses: actions/checkout@v7
+
+        - name: Install cowsay
+          run: sudo apt-get install cowsay -y
+
+        - name: Execute Cowsay Command
+          run: cowsay -f dragon "Run for you life, meatbag!" >> dragon.txt
+
+        - name: Test file existence
+          run: |
+            if [ -f dragon.txt ]; then
+              echo "File exists."
+            else
+              echo "File does not exist."
+              exit 1
+            fi
+        
+        - name: Read file
+          run: cat dragon.txt
+        
+        - name: Checkout Repo Files
+          run: ls
+         
+
+          
+
