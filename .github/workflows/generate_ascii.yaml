@@ -10,7 +10,7 @@ jobs:
           uses: actions/checkout@v7
 
         - name: Executing shell script to generate ASCII artwork
-          run: sh ./ascii.sh
+          run: sh ./ascii_script.sh
 
           
 
