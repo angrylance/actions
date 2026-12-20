@@ -3,7 +3,7 @@ name: Generate ASCII Artwork
 on: push
 
 jobs:
-    ascii_job:
+    build_job:
         runs-on: ubuntu-latest
         steps:
         - name: Checkout repo
@@ -11,6 +11,28 @@ jobs:
 
         - name: Executing shell script to generate ASCII artwork
           run: sh ./ascii_script.sh
+        
+        - name: Sleep for 30 seconds
+          run: sleep 30
+    
+    test_job:
+        needs: build_job
+        runs-on: ubuntu-latest
+        steps:
+          - name: Sleep for 10 seconds
+            run: sleep 10
 
-          
+          - name: Test file exists:
+            run: grep -i "dragon" dragon.txt
+        
+    
+    deploy_job:
+        needs: test_job
+        runs-on: ubuntu-latest
+        steps:
+          - name: Sleep for 10 seconds
+            run: sleep 10
+
+          - name: Read file 
+            run: cat dragon.txt   
 
